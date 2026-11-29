@@ -1,41 +1,41 @@
 [
 {
-  "directory": "/media/hdd/Work/cpp/jadoo",
-  "arguments": ["/usr/bin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/lib/mygraphics.cpp.o", "src/lib/mygraphics.cpp"],
-  "file": "src/lib/mygraphics.cpp"
-},
-{
-  "directory": "/media/hdd/Work/cpp/jadoo",
-  "arguments": ["/usr/bin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/lib/myconsole.cpp.o", "src/lib/myconsole.cpp"],
-  "file": "src/lib/myconsole.cpp"
-},
-{
-  "directory": "/media/hdd/Work/cpp/jadoo",
-  "arguments": ["/usr/bin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/main.cpp.o", "src/main.cpp"],
-  "file": "src/main.cpp"
-},
-{
-  "directory": "/media/hdd/Work/cpp/jadoo",
-  "arguments": ["/usr/bin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/input.cpp.o", "src/input.cpp"],
-  "file": "src/input.cpp"
-},
-{
-  "directory": "/media/hdd/Work/cpp/jadoo",
-  "arguments": ["/usr/bin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/fx.cpp.o", "src/fx.cpp"],
+  "directory": "/root/jadoo",
+  "arguments": ["/usr/sbin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/fx.cpp.o", "src/fx.cpp"],
   "file": "src/fx.cpp"
 },
 {
-  "directory": "/media/hdd/Work/cpp/jadoo",
-  "arguments": ["/usr/bin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/levels.cpp.o", "src/levels.cpp"],
-  "file": "src/levels.cpp"
+  "directory": "/root/jadoo",
+  "arguments": ["/usr/sbin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/main.cpp.o", "src/main.cpp"],
+  "file": "src/main.cpp"
 },
 {
-  "directory": "/media/hdd/Work/cpp/jadoo",
-  "arguments": ["/usr/bin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/audio.cpp.o", "src/audio.cpp"],
+  "directory": "/root/jadoo",
+  "arguments": ["/usr/sbin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/audio.cpp.o", "src/audio.cpp"],
   "file": "src/audio.cpp"
 },
 {
-  "directory": "/media/hdd/Work/cpp/jadoo",
-  "arguments": ["/usr/bin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/game.cpp.o", "src/game.cpp"],
+  "directory": "/root/jadoo",
+  "arguments": ["/usr/sbin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/game.cpp.o", "src/game.cpp"],
   "file": "src/game.cpp"
+},
+{
+  "directory": "/root/jadoo",
+  "arguments": ["/usr/sbin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/lib/mygraphics.cpp.o", "src/lib/mygraphics.cpp"],
+  "file": "src/lib/mygraphics.cpp"
+},
+{
+  "directory": "/root/jadoo",
+  "arguments": ["/usr/sbin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/lib/myconsole.cpp.o", "src/lib/myconsole.cpp"],
+  "file": "src/lib/myconsole.cpp"
+},
+{
+  "directory": "/root/jadoo",
+  "arguments": ["/usr/sbin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/levels.cpp.o", "src/levels.cpp"],
+  "file": "src/levels.cpp"
+},
+{
+  "directory": "/root/jadoo",
+  "arguments": ["/usr/sbin/g++", "-c", "-m64", "-fvisibility=hidden", "-fvisibility-inlines-hidden", "-O3", "-DNDEBUG", "-o", "build/.objs/jadoo/linux/x86_64/release/src/input.cpp.o", "src/input.cpp"],
+  "file": "src/input.cpp"
 }]

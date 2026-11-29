@@ -11,24 +11,64 @@
 
 using namespace std;
 
-void gameLoop() {
+// buffer system to prevent flickering
+// [y][x] is the system blame @hashir not me 
+char prevBuffer[500][500] = {{'\0'}}; // edited it to 500 by 500
+char newBuffer[500][500] = {{'\0'}};
 
-    #ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8);
-    #endif
+void mainMenuLoop() {
+    
     bool shouldRun = true;
 
-    // buffer system to prevent flickering
-    // [y][x] is the system blame @hashir not me 
-    char prevBuffer[500][500] = {{'\0'}}; // edited it to 500 by 500
-    char newBuffer[500][500] = {{'\0'}};
+    int prevCols = 0, prevLines = 0;
+    int newCols = 0, newLines = 0;
+    int playerXPos = 10; int playerYPos = 10; // off-screen doesn't draw;
+    int keys = 0;
+
+    while (shouldRun) {
+        GetMaxWindowSize(newCols, newLines);
+        
+        // if window is resized we have to do this :/
+        if (newCols != prevCols || newLines != prevLines) {
+            ClearScreen();
+
+            resetBuffer(prevBuffer, newLines, newCols);        
+            
+            prevCols = newCols;
+            prevLines = newLines;
+        }
+
+        resetBuffer(newBuffer, newLines, newCols);        
+        PlaceCursor(1, 1); // was (0,0) test changed it 
+
+        newBuffer[playerYPos][playerXPos] = ' ';
+        int key = handleMainMenuInput(playerXPos, playerYPos, shouldRun);
+
+        if (key <= -200 && key >= -205) { 
+            shouldRun = false;
+            currentLevelIndex = key + 205;
+            gameLoop();
+        } 
+        paintMainMenu(newBuffer);
+        newBuffer[playerYPos][playerXPos] = '@';
+
+        renderBuffer(prevBuffer, newBuffer, playerXPos, playerYPos);
+        updateFx(prevBuffer);
+        cout.flush();
+        ConsoleSleep(16.67f);
+    }
+    
+}
+
+void gameLoop() {
+
+    bool shouldRun = true;
+
 
     int prevCols = 0, prevLines = 0;
     int newCols = 0, newLines = 0;
     int keysObtained = 0;
     
-    // hides terminal cursor
-    cout << "\033[?25l";
     
     int playerXPos = 1, playerYPos = 1;
     changeCurrentLevel(levels[currentLevelIndex], playerXPos, playerYPos);
@@ -50,6 +90,7 @@ void gameLoop() {
 
         resetBuffer(newBuffer, newLines, newCols);        
         PlaceCursor(1, 1); // was (0,0) test changed it 
+
         int keyCode = handleInput(playerXPos, playerYPos, keysObtained, shouldRun, currentLevelIndex);
 
         if (keyCode == -200) {
@@ -67,6 +108,8 @@ void gameLoop() {
         cout.flush();
         ConsoleSleep(16.67f);
     }
+
+    mainMenuLoop();
     
 }
 
@@ -78,6 +121,62 @@ void paintMap(int &playerXPos, int &playerYPos, char newBuffer[500][500]) {
     }    
     newBuffer[playerYPos][playerXPos] = '@';
     
+}
+
+void paintMainMenu(char newBuffer[500][500]) {
+    int cols = 0, lines = 0;
+    GetMaxWindowSize(cols, lines);
+    int top = 3, bottom = lines - 3;
+
+    int centerCol = cols / 2;
+    int centerLine = lines  / 2;
+
+    // Top border
+    newBuffer[top][0] = '\1';
+    newBuffer[top][cols - 1] = '\2';
+
+    // Bottom border
+    newBuffer[bottom][0] = '\3';
+    newBuffer[bottom][cols - 1] = '\4';
+
+    // Side borders
+    for (int i = top + 1; i < bottom; i++) {
+        newBuffer[i][0] = '|';
+        newBuffer[i][cols - 1] = '|';
+    }
+
+    // fill bottom and top
+    for(int c = 1; c <= cols - 2; c++) {
+        // top and bottom need -
+        newBuffer[top][c] = '-';
+        newBuffer[bottom][c] = '-';
+    }
+
+    // centered jadoo text
+    char strTitle[20] = "Jadoo - A Maze game"; // size is 19, w/o \0
+    for (int c = centerCol - 10; c < centerCol + 10; c++) {
+        newBuffer[top - 1][c] = strTitle[c - centerCol + 10];
+    }
+
+    char strQuit[18] = "Press 'q' to quit"; 
+    for (int c = centerCol - 9; c < centerCol + 9; c++) {
+        newBuffer[bottom + 1][c] = strQuit[c - centerCol + 9];
+    }
+    
+    char strLevel[42] = "Touch a number to choose a level to play"; 
+    for (int c = centerCol - 21; c < centerCol + 21; c++) {
+        newBuffer[bottom - 1][c] = strLevel[c - centerCol + 21];
+    }
+
+    int levelNumberDiff =  (cols - 2) / 7;
+
+    newBuffer[centerLine][levelNumberDiff] = '1';
+    newBuffer[centerLine][levelNumberDiff * 2] = '2';
+    newBuffer[centerLine][levelNumberDiff * 3] = '3';
+    newBuffer[centerLine][levelNumberDiff * 4] = '4';
+    newBuffer[centerLine][levelNumberDiff * 5] = '5';
+    newBuffer[centerLine][levelNumberDiff * 6] = '6';
+        
 }
 
 void paintUI(int keyCode, char newBuffer[500][500], int &keysObtained) {
@@ -117,13 +216,12 @@ void paintUI(int keyCode, char newBuffer[500][500], int &keysObtained) {
     }
 
     newBuffer[mid][16] = keysObtained;
-    // TODO Show arrow keys instead
     newBuffer[mid][33] = keyCode;
     
     
 }
 
-void renderBuffer(char prevBuffer[500][500], char newBuffer[500][500], int & playerXPos, int &playerYPos) {
+void renderBuffer(char prevBuffer[500][500], char newBuffer[500][500], int & playerXPos, int &playerYPos, bool skipColors) {
     int cols = 0, lines = 0;
     GetMaxWindowSize(cols, lines);
     // renaming for ease
@@ -137,6 +235,11 @@ void renderBuffer(char prevBuffer[500][500], char newBuffer[500][500], int & pla
 
             if (newChar == prevChar)
                 ; // skip drawing
+            else if (skipColors) {
+                PlaceCursor(j + 1, i + 1);
+                cout << newChar;
+            }
+
             else 
                 specialDraw(newChar, j, i);
             // fixes the UI to render an integer instead of the character :o

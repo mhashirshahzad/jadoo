@@ -9,6 +9,55 @@ using namespace std;
 #include "input.hpp"
 
 
+int handleMainMenuInput(int& xPos, int& yPos, bool& shouldRun) {
+    int lines , cols;
+    GetMaxWindowSize(cols, lines);
+    
+    int newX = xPos;
+    int newY = yPos;
+    int key = CheckKeyPressed(10);
+
+    if (key == ESCKEY || key == 'q') {
+        shouldRun = false;
+        return key;
+    }
+
+    else if (key == 'W' || key == 'w' || key == UPKEY || key == 'k') {
+        newY--;
+    }
+    else if (key == 'S' || key == 's' || key == DOWNKEY || key == 'j') {
+        newY++;
+    }
+    else if (key == 'A' || key == 'a' || key == LEFTKEY || key == 'h') {
+        newX--;
+    }
+    else if (key == 'D' || key == 'd' || key == RIGHTKEY || key == 'l') {
+        newX++;
+    }
+
+    if (!(newX < 1 || newX > cols - 1))
+        xPos = newX;
+    if (!(newY < 3 || newY > lines - 3))
+        yPos = newY;
+    
+    int levelNumberDiff =  (cols - 2) / 7;
+    int centerLine = lines  / 2;
+    
+    if(newX == levelNumberDiff && newY == centerLine)
+        return -205;
+    else if (newX == levelNumberDiff * 2 && newY == centerLine)
+        return -204;
+    else if (newX == levelNumberDiff * 3  && newY == centerLine)
+        return -203;
+    else if (newX == levelNumberDiff * 4 && newY == centerLine)
+        return -202;
+    else if (newX == levelNumberDiff * 5 && newY == centerLine)
+        return -201;
+    else if (newX == levelNumberDiff * 6 && newY == centerLine)
+        return -200;
+    
+    return key;
+}
 
 int handleInput(int& xPos, int& yPos, int& keys, bool& shouldRun, int &currentLevelNumber) {
   
@@ -16,6 +65,7 @@ int handleInput(int& xPos, int& yPos, int& keys, bool& shouldRun, int &currentLe
     const int portalY[] = {35, 15, 15, 29};
 
     const int portalCount = sizeof(portalX) / sizeof(portalX[0]);
+
     int key = CheckKeyPressed(10);
 
     if (key == ESCKEY || key == 'q') {
