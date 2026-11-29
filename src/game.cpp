@@ -58,6 +58,7 @@ void gameLoop() {
             resetBuffer(newBuffer,newLines, newCols);
         }
 
+
         paintMap(playerXPos, playerYPos, newBuffer);
         paintUI(keyCode, newBuffer, keysObtained);
 
@@ -66,6 +67,7 @@ void gameLoop() {
         cout.flush();
         ConsoleSleep(16.67f);
     }
+    
 }
 
 void paintMap(int &playerXPos, int &playerYPos, char newBuffer[500][500]) {
