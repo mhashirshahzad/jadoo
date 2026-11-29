@@ -12,7 +12,10 @@ using namespace std;
 
 int handleInput(int& xPos, int& yPos, int& keys, bool& shouldRun, int &currentLevelNumber) {
   
+    const int portalX[] = {33, 26, 10, 15};
+    const int portalY[] = {35, 15, 15, 29};
 
+    const int portalCount = sizeof(portalX) / sizeof(portalX[0]);
     int key = CheckKeyPressed(10);
 
     if (key == ESCKEY || key == 'q') {
@@ -49,6 +52,52 @@ int handleInput(int& xPos, int& yPos, int& keys, bool& shouldRun, int &currentLe
         if (des == ' ' || des == '.') {
             xPos = newX;
             yPos = newY;
+        }
+        else if (des == 'O') {
+
+            int dx = newX - xPos;
+            int dy = newY - yPos;
+            int exitX = -1;
+            int exitY = -1;
+
+            int portalIndex = -1;
+
+            // Find which portal the player entered
+            for (int i = 0; i < portalCount; i++) {
+                if (newX == portalX[i] && newY == portalY[i]) {
+                    portalIndex = i;
+                    break;
+                }
+            }
+
+            // Find the matching portal
+            if (portalIndex!= -1) {
+
+                int partnerIndex;
+
+                if (portalIndex % 2 == 0)
+                    partnerIndex = portalIndex + 1;
+                else
+                    partnerIndex = portalIndex - 1;
+
+                if (partnerIndex < portalCount) {
+
+                    exitX = portalX[partnerIndex] + dx;
+                    exitY = portalY[partnerIndex] + dy;
+
+                    // Check destination
+                    if (exitX >= 0 && exitX < currentLevelSize && exitY >= 0 && exitY < currentLevelSize) {
+                        char exitTile = currentLevel[exitY][exitX];
+
+                        if (exitTile == ' ' || exitTile == '.') {
+                            xPos = exitX;
+                            yPos = exitY;
+
+                            ConsoleBeep(800, 100);
+                        }
+                    }
+                }
+            }
         }
         else if (des == 'k') {
             keys++;
