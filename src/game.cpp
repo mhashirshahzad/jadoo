@@ -161,7 +161,7 @@ void paintMainMenu(char newBuffer[500][500]) {
         newBuffer[top - 1][c] = strTitle[c - centerCol + 10];
     }
 
-    char strQuit[18] = "Press 'q' fo quif"; 
+    char strQuit[18] = "press 'q' fo quif"; 
     for (int c = centerCol - 9; c < centerCol + 9; c++) {
         newBuffer[bottom + 1][c] = strQuit[c - centerCol + 9];
     }

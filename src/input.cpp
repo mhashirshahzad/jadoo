@@ -1,4 +1,3 @@
-#include "audio.hpp"
 #include <iostream>
 
 using namespace std;
@@ -17,7 +16,7 @@ int handleMainMenuInput(int& xPos, int& yPos, bool& shouldRun) {
     int newY = yPos;
     int key = CheckKeyPressed(10);
 
-    if (key == ESCKEY || key == 'q') {
+    if (key == ESCKEY || key == 'q' || key == 'Q') {
         shouldRun = false;
         return key;
     }
