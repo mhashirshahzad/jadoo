@@ -105,6 +105,7 @@ int handleInput(int& xPos, int& yPos, int& keys, bool& shouldRun, int &currentLe
                 if (currentLevel[newY][i] == 'O'){
                     if (i == newX);
                     else {
+                        spawnRow(newX, i, newY, 'O');
                         xPos = i + 1;
                         ConsoleBeep(800, 100);
                         break;
@@ -113,14 +114,16 @@ int handleInput(int& xPos, int& yPos, int& keys, bool& shouldRun, int &currentLe
             }
         }
         // small o moves up and down
-        else if (des == 'o') {
+        else if (des == 'P') {
             for (int j = 0; j < currentLevelSize; j++) {
-                if (currentLevel[j][newX] == 'o'){
+                if (currentLevel[j][newX] == 'P'){
                     if (j == newY);
                     else {
+                        spawnCol(yPos, j, xPos, 'P');
                         yPos = j;
                         xPos = newX + 1;
                         ConsoleBeep(800, 100);
+                        
                         break;
                     }
                 }

@@ -323,7 +323,7 @@ void specialDraw(char newChar, int j, int i) {
             SetColorAtPoint(j + 1, i + 1, CONSOLE_RED | CONSOLE_BLUE);
             cout << "\033[0m";
             break;
-        case 'o':
+        case 'P':
             SetColorAtPoint(j + 1, i + 1, CONSOLE_BLUE);
             PlaceCursor(j + 1, i + 1);
             cout << "໑";

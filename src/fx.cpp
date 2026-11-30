@@ -76,6 +76,46 @@ void spawnCircular(int row, int col, char ch, MYCOLORREF color) {
     }
   }
 }
+void spawnRow(int start, int end,int yPos, char ch, MYCOLORREF color) {
+  int s, e;
+  if (start > end) {
+    s = end;
+    e = start;
+  } else {
+    s = start;
+    e = end;
+  }
+  for (int i = s; i < e; i++) {
+    fxBuffer[yPos][i][0] = ch; 
+    fxBuffer[yPos][i][1] = 0; 
+    fxBuffer[yPos][i][2] = 0; 
+    fxBuffer[yPos][i][3] = 0; 
+    fxBuffer[yPos][i][4] = 0; 
+    fxBuffer[yPos][i][5] = 1; 
+    fxBuffer[yPos][i][6] = fxTick; 
+    fxBuffer[yPos][i][7] = color; 
+  }
+}
+void spawnCol(int start, int end,int xPos, char ch, MYCOLORREF color) {
+  int s, e;
+  if (start > end) {
+    s = end;
+    e = start;
+  } else {
+    s = start;
+    e = end;
+  }
+  for (int i = s; i < e; i++) {
+    fxBuffer[i][xPos][0] = ch; 
+    fxBuffer[i][xPos][1] = 0; 
+    fxBuffer[i][xPos][2] = 0; 
+    fxBuffer[i][xPos][3] = 0; 
+    fxBuffer[i][xPos][4] = 0; 
+    fxBuffer[i][xPos][5] = 1; 
+    fxBuffer[i][xPos][6] = fxTick; 
+    fxBuffer[i][xPos][7] = color; 
+  }
+}
 void spawnCurtain(int hLength, int vLength, char ch, MYCOLORREF color) {
   #ifdef __WIN32
   return

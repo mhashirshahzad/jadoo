@@ -21,6 +21,10 @@ void spawnCircular(int row, int col, char ch, MYCOLORREF color = CONSOLE_INTENSI
 // doesn't work on windows :3
 void spawnCurtain(int hLength, int vLength, char ch, MYCOLORREF color = CONSOLE_BG_INTENSITY);
 
+// spawns a row or a col at
+void spawnRow(int start, int end,int yPos, char ch, MYCOLORREF color = CONSOLE_RED);
+void spawnCol(int start, int end,int xPos, char ch, MYCOLORREF color = CONSOLE_RED);
+
 // the item appears to move up as if its collected :O
 void spawnCollected(int row, int col, char ch, MYCOLORREF color = CONSOLE_BG_GREEN);
 // the item appears to move up and then down as seen in SMM2
