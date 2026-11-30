@@ -1,7 +1,10 @@
 #include "game.hpp"
-#include <windows.h>
 #include <iostream>
 using namespace std;
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 int main(int argc, char **argv) {
     // hides terminal cursor

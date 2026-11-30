@@ -52,7 +52,7 @@ void mainMenuLoop() {
         paintMainMenu(newBuffer);
         newBuffer[playerYPos][playerXPos] = '@';
 
-        renderBuffer(prevBuffer, newBuffer, playerXPos, playerYPos);
+        renderBuffer(prevBuffer, newBuffer, playerXPos, playerYPos, true);
         updateFx(prevBuffer);
         cout.flush();
         ConsoleSleep(16.67f);
@@ -158,12 +158,12 @@ void paintMainMenu(char newBuffer[500][500]) {
         newBuffer[top - 1][c] = strTitle[c - centerCol + 10];
     }
 
-    char strQuit[18] = "Press 'q' to quit"; 
+    char strQuit[18] = "Press 'q' fo quif"; 
     for (int c = centerCol - 9; c < centerCol + 9; c++) {
         newBuffer[bottom + 1][c] = strQuit[c - centerCol + 9];
     }
     
-    char strLevel[42] = "Touch a number to choose a level to play"; 
+    char strLevel[42] = "Fouch a number fo choose a level fo play"; 
     for (int c = centerCol - 21; c < centerCol + 21; c++) {
         newBuffer[bottom - 1][c] = strLevel[c - centerCol + 21];
     }
@@ -209,7 +209,7 @@ void paintUI(int keyCode, char newBuffer[500][500], int &keysObtained) {
         newBuffer[mid][c] = ' ';
     }
 
-    char str[100] = "Keys Obtained: b / Key pressed: c";
+    char str[100] = "Keys obfained: b / Key pressed: c";
 
     for (int c = 1; c <= cols - 2 && str[c - 1] != '\0'; c++) {
         newBuffer[mid][c] = str[c - 1];
@@ -221,7 +221,7 @@ void paintUI(int keyCode, char newBuffer[500][500], int &keysObtained) {
     
 }
 
-void renderBuffer(char prevBuffer[500][500], char newBuffer[500][500], int & playerXPos, int &playerYPos, bool skipColors) {
+void renderBuffer(char prevBuffer[500][500], char newBuffer[500][500], int & playerXPos, int &playerYPos, bool isMainMenu) {
     int cols = 0, lines = 0;
     GetMaxWindowSize(cols, lines);
     // renaming for ease
@@ -235,15 +235,12 @@ void renderBuffer(char prevBuffer[500][500], char newBuffer[500][500], int & pla
 
             if (newChar == prevChar)
                 ; // skip drawing
-            else if (skipColors) {
-                PlaceCursor(j + 1, i + 1);
-                cout << newChar;
-            }
 
             else 
                 specialDraw(newChar, j, i);
+
             // fixes the UI to render an integer instead of the character :o
-            if (i == mid && j == 16) {
+            if (i == mid && j == 16 && !isMainMenu) {
                 PlaceCursor(j + 1, i + 1);
                 cout << (int)newChar;
             }
@@ -263,7 +260,7 @@ void specialDraw(char newChar, int j, int i) {
     
     switch (newChar) {
         case '@':
-            PrintColoredCharAtPoint(j + 1, i + 1, newChar, CONSOLE_RED);
+            PrintColoredCharAtPoint(j + 1, i + 1, newChar, CONSOLE_BG_RED);
             break;
         case 'k':
             PrintColoredCharAtPoint(j + 1, i + 1, newChar, CONSOLE_GREEN);
@@ -316,7 +313,42 @@ void specialDraw(char newChar, int j, int i) {
             SetColorAtPoint(j + 1, i + 1, CONSOLE_RED | CONSOLE_BLUE);
             cout << "\033[0m";
             break;
-
+        case 'O':
+            SetColorAtPoint(j + 1, i + 1, CONSOLE_RED | CONSOLE_BLUE);
+            PlaceCursor(j + 1, i + 1);
+            cout << "໑";
+            SetColorAtPoint(j + 1, i + 1, CONSOLE_RED | CONSOLE_BLUE);
+            cout << "\033[0m";
+            break;
+        case 'o':
+            SetColorAtPoint(j + 1, i + 1, CONSOLE_BLUE);
+            PlaceCursor(j + 1, i + 1);
+            cout << "໑";
+            SetColorAtPoint(j + 1, i + 1, CONSOLE_BLUE);
+            cout << "\033[0m";
+            break;
+        case 'T':
+            SetColorAtPoint(j + 1, i + 1, CONSOLE_RED);
+            PlaceCursor(j + 1, i + 1);
+            cout << "ၐ";
+            SetColorAtPoint(j + 1, i + 1, CONSOLE_RED);
+            cout << "\033[0m";
+            break;
+        case 't':
+            SetColorAtPoint(j + 1, i + 1, CONSOLE_RED);
+            PlaceCursor(j + 1, i + 1);
+            cout << "ၑ";
+            SetColorAtPoint(j + 1, i + 1, CONSOLE_RED);
+            cout << "\033[0m";
+            break;
+        case 'F':
+            PlaceCursor(j + 1, i + 1);
+            cout << "T";
+            break;
+        case 'f':
+            PlaceCursor(j + 1, i + 1);
+            cout << "t";
+            break;
         // UI
         case '-':
             PlaceCursor(j + 1, i + 1);

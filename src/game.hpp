@@ -20,7 +20,7 @@ void paintMainMenu(char newBuffer[500][500]);
 int handleInput(int &xPos, int &yPos, int &keys, bool &shouldRun, int &currentLevelNumber);
 
 // renders the difference btwn buffers and updates prevBuffer
-void renderBuffer(char prevBuffer[500][500], char newBuffer[500][500], int &playerXPos, int &playerYPos, bool skipColors = false);
+void renderBuffer(char prevBuffer[500][500], char newBuffer[500][500], int &playerXPos, int &playerYPos, bool isMainMenu = false);
 
 // replaces every element in buffer with resetWith
 void resetBuffer(char buffer[500][500], int newLines, int newCols, char resetWith = '\0');

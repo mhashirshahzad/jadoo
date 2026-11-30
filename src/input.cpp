@@ -61,10 +61,6 @@ int handleMainMenuInput(int& xPos, int& yPos, bool& shouldRun) {
 
 int handleInput(int& xPos, int& yPos, int& keys, bool& shouldRun, int &currentLevelNumber) {
   
-    const int portalX[] = {33, 26, 10, 15};
-    const int portalY[] = {35, 15, 15, 29};
-
-    const int portalCount = sizeof(portalX) / sizeof(portalX[0]);
 
     int key = CheckKeyPressed(10);
 
@@ -103,48 +99,29 @@ int handleInput(int& xPos, int& yPos, int& keys, bool& shouldRun, int &currentLe
             xPos = newX;
             yPos = newY;
         }
+        // O only moves left right
         else if (des == 'O') {
-
-            int dx = newX - xPos;
-            int dy = newY - yPos;
-            int exitX = -1;
-            int exitY = -1;
-
-            int portalIndex = -1;
-
-            // Find which portal the player entered
-            for (int i = 0; i < portalCount; i++) {
-                if (newX == portalX[i] && newY == portalY[i]) {
-                    portalIndex = i;
-                    break;
+            for (int i = 0; i < currentLevelSize; i++) {
+                if (currentLevel[newY][i] == 'O'){
+                    if (i == newX);
+                    else {
+                        xPos = i + 1;
+                        ConsoleBeep(800, 100);
+                        break;
+                    }
                 }
             }
-
-            // Find the matching portal
-            if (portalIndex!= -1) {
-
-                int partnerIndex;
-
-                if (portalIndex % 2 == 0)
-                    partnerIndex = portalIndex + 1;
-                else
-                    partnerIndex = portalIndex - 1;
-
-                if (partnerIndex < portalCount) {
-
-                    exitX = portalX[partnerIndex] + dx;
-                    exitY = portalY[partnerIndex] + dy;
-
-                    // Check destination
-                    if (exitX >= 0 && exitX < currentLevelSize && exitY >= 0 && exitY < currentLevelSize) {
-                        char exitTile = currentLevel[exitY][exitX];
-
-                        if (exitTile == ' ' || exitTile == '.') {
-                            xPos = exitX;
-                            yPos = exitY;
-
-                            ConsoleBeep(800, 100);
-                        }
+        }
+        // small o moves up and down
+        else if (des == 'o') {
+            for (int j = 0; j < currentLevelSize; j++) {
+                if (currentLevel[j][newX] == 'o'){
+                    if (j == newY);
+                    else {
+                        yPos = j;
+                        xPos = newX + 1;
+                        ConsoleBeep(800, 100);
+                        break;
                     }
                 }
             }
@@ -177,7 +154,7 @@ int handleInput(int& xPos, int& yPos, int& keys, bool& shouldRun, int &currentLe
         else if (des == 't') {
             ConsoleBeep(1000, 10);
             
-            replaceEveryCharFromCurrentLevel(',', '*');
+            replaceEveryCharFromCurrentLevel(',', '^');
             deleteCharFromCurrentLevel(newY, newX, 't');
             xPos = newX;
             yPos = newY;
