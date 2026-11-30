@@ -57,6 +57,9 @@ void mainMenuLoop() {
         cout.flush();
         ConsoleSleep(16.67f);
     }
+    ClearScreen();
+    resetBuffer(prevBuffer,newLines, newCols);
+    resetBuffer(newBuffer,newLines, newCols);
     
 }
 
